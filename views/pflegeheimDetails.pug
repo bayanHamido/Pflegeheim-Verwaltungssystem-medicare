@@ -1,0 +1,27 @@
+extends layout
+
+block content
+
+    .details-content
+        h2.h2-detail Pflegeheiminformationen
+
+        if pflegeheim
+
+            .detail-info
+                p
+                    strong Pflegeheim-ID
+                p   #{pflegeheim.phid}
+                p
+                    strong Name:
+                p   #{pflegeheim.name}
+                p
+                    strong Ort:
+                p   #{pflegeheim.ort}
+
+            .detail-button-row
+                if userRole === 'verwaltung'
+                    button.btn(onclick=`window.location.href='/pflegeheim/update/${ pflegeheim.phid }'`) Bearbeiten
+                    button.btn(onclick=`window.location.href='/pflegeheim/delete/${ pflegeheim.phid }'`) Löschen
+                    button.btn(onclick=`window.location.href='/pflegeheim'`) Zurück
+        else
+            p Keine Pflegeheim gefunden.

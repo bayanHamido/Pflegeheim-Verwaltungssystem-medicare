@@ -1,0 +1,45 @@
+extends layout
+
+block content
+
+    .main-content
+        .tab-content
+            h2.h2-header Pflegekraftübersicht
+
+            if user.role === 'verwaltung'
+                button.add-btn(onclick = 'window.location.href=`/pflegekraft/create`') Pflegekraft Erstellen
+
+            if pflegekraft && pflegekraft.length
+                table.liste
+                    thead
+                        tr
+                            th Vorname
+                            th Nachname
+                            th Geburtsdatum
+                            th
+                    tbody
+                        each pk in pflegekraft
+                            tr
+                                td #{pk.vorname}
+                                td #{pk.name}
+                                td #{pk.geburtsdatum}
+                                td
+                                    button.btn(onclick = `window.location.href='/pflegekraft/detail/${pk.pkid}'`) Details
+
+                //- Pagination
+                - const pagesPerGroup = 5;
+                - const currentGroup = Math.floor((currentPage - 1) / pagesPerGroup);
+                - const startPage = currentGroup * pagesPerGroup + 1;
+                - const endPage = Math.min(startPage + pagesPerGroup - 1, numPages);
+                    .pagination
+                        if currentGroup > 0
+                            button.btn(onclick =`window.location.href='?page=${startPage - 1}'`) Zurück
+
+                        each i in Array(endPage - startPage + 1).fill().map((_, idx) => startPage + idx)
+                            button.btn(onclick=`window.location.href='?page=${i}'` class= i === currentPage? 'active' :'') #{i}
+
+                        if endPage < numPages
+                            button.btn(onclick=`window.location.href='?page=${endPage+1}'`) Weiter
+
+            else
+                p Keine Pflegekraft gefunden.

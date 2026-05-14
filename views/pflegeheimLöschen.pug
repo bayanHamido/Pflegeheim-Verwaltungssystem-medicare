@@ -1,0 +1,24 @@
+extends layout
+
+block content
+
+    .details-content
+        h2.h2-detail Pflegeheim wirklich löschen?
+
+        if pflegeheim
+
+            dl.details-list
+                dt
+                    strong Name:
+                dd #{pflegeheim.name}
+                dt
+                    strong Ort:
+                dd #{pflegeheim.ort}
+                dt
+
+            form(action=`/pflegeheim/delete/${ pflegeheim.phid }`, method="POST")
+                .detail-button-row
+                    button.btn(type="submit") Löschen
+                    button.btn(type="button" onclick=`window.location.href='/pflegeheim'`) Zurück
+        else
+            p Kein Pflegeheim gefunden.

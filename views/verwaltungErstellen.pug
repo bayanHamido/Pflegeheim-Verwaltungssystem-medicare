@@ -1,0 +1,23 @@
+extends layout
+
+block content
+    .create-content
+        .form-content
+            h2 Verwaltung erstellen/bearbeiten
+
+            form.form-post(action=formAction, method="POST")
+                label(for="vorname") Vorname:
+                input(type="text", name="vorname", id="vorname", required value=( undefined === verwaltung ? '' : verwaltung.vorname ))
+
+                label(for="name") Nachname:
+                input(type="text", name="name", id="name", required value=( undefined === verwaltung ? '' : verwaltung.name ))
+
+                label(for="geburtsdatum") Geburtsdatum:
+                input(type="date", name="geburtsdatum", id="geburtsdatum", required value=( undefined === verwaltung ? '' : verwaltung.geburtsdatum ))
+
+                label(for="passwort") Passwort:
+                input(type="password", name="passwort", id="passwort")
+
+                .button-group
+                    button.btn(type="submit") Speichern
+                    button.btn(onclick=`window.location.href='/verwaltung'`) Zurück

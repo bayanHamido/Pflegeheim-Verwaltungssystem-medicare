@@ -1,0 +1,26 @@
+extends layout
+
+block content
+
+    .details-content
+        h2.h2-detail Patient wirklich löschen?
+
+        if patient
+
+            dl.details-list
+                dt
+                    strong Vorname:
+                dd #{patient.vorname}
+                dt
+                    strong Name:
+                dd #{patient.name}
+                dt
+                    strong Geburtsdatum:
+                dd #{patient.geburtsdatum}
+
+            form(action=`/patient/delete/${ patient.pid }`, method="POST")
+                .detail-button-row
+                    button.btn(type="submit") Löschen
+                    button.btn(type="button" onclick=`window.location.href='/patient'`) Zurück
+        else
+            p Kein Patient gefunden.

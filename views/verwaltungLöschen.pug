@@ -1,0 +1,26 @@
+extends layout
+
+block content
+
+    .details-content
+        h2.h2-detail Verwaltung wirklich löschen?
+
+        if verwaltung
+
+            dl.details-list
+                dt
+                    strong Vorname:
+                dd #{verwaltung.vorname}
+                dt
+                    strong Name:
+                dd #{verwaltung.name}
+                dt
+                    strong Geburtsdatum:
+                dd #{verwaltung.geburtsdatum}
+
+            form(action=`/verwaltung/delete/${ verwaltung.vid }`, method="POST")
+                .detail-button-row
+                    button.btn(type="submit") Löschen
+                    button.btn(type="button" onclick=`window.location.href='/verwaltung'`) Zurück
+        else
+            p Keine Verwaltung gefunden.

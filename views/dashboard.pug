@@ -1,0 +1,15 @@
+extends layout
+
+block content
+
+    .create-content
+        .form-content
+            h2 Dashboard – #{userRole.charAt(0).toUpperCase() + userRole.slice(1)}
+            h2.h2-detail Aktuelle Nachrichten
+                if messages && messages.critical
+                    each msg in messages.critical
+                        .detail-button-row
+                            if userRole === 'pflegekraft'
+                                button.btn(type="button" onclick=`window.location.href='/patient/detail/${ msg.pid }'`)= msg.text
+                            if userRole === 'verwaltung'
+                                button.btn(type="button" onclick=`window.location.href='/pflegeheim/detail/${ msg.phid }'`)= msg.text

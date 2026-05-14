@@ -1,0 +1,26 @@
+extends layout
+
+block content
+
+    .details-content
+        h2.h2-detail Pflegekraft wirklich löschen?
+
+        if pflegekraft
+
+            dl.details-list
+                dt
+                    strong Vorname:
+                dd #{pflegekraft.vorname}
+                dt
+                    strong Name:
+                dd #{pflegekraft.name}
+                dt
+                    strong Geburtsdatum:
+                dd #{pflegekraft.geburtsdatum}
+
+            form(action=`/pflegekraft/delete/${ pflegekraft.pkid }`, method="POST")
+                .detail-button-row
+                    button.btn(type="submit") Löschen
+                    button.btn(type="button" onclick=`window.location.href='/pflegekraft'`) Zurück
+        else
+            p Kein Pflegekraft gefunden.

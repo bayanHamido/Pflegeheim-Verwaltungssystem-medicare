@@ -1,0 +1,31 @@
+doctype html
+html(lang='de')
+    head
+        title MediCare
+        meta(charset='utf-8')
+        meta(name='viewport', content='width=device-width, initial-scale=1')
+        link(rel='stylesheet', href='/stylesheets/style.css')
+    body.layoutbody
+        .navbar
+            a(href="/login/logout") Logout
+            if userRole !== 'angehoerige'
+                a(href=`/dashboard/${ userRole }`) Dashboard
+                a(href="/patient") Patienten
+                if userRole === 'verwaltung'
+                    a(href="/verwaltung") Verwaltung
+                    a(href="/pflegekraft") Pflegekräfte
+                    a(href="/pflegeheim") Pflegeheime
+
+        if messages && messages.success
+            each msg in messages.success
+                .alert.alert-success
+                    span.message= msg
+                    button.close-btn(type="button", onclick="this.parentElement.style.display='none'") &times;
+
+        if messages && messages.error
+            each msg in messages.error
+                .alert.alert-error
+                    span.message= msg
+                    button.close-btn(type="button", onclick="this.parentElement.style.display='none'") &times;
+
+        block content

@@ -1,0 +1,34 @@
+extends layout
+
+block content
+
+    .details-content
+        h2.h2-detail Pflegekraftinformationen
+
+        if pflegekraft
+
+            .detail-info
+                p
+                    strong Pflegekraft-ID
+                p   #{pflegekraft.pkid}
+                p
+                    strong Vorname:
+                p   #{pflegekraft.vorname}
+                p
+                    strong Name:
+                p   #{pflegekraft.name}
+                p
+                    strong Geburtsdatum
+                p   #{pflegekraft.geburtsdatum}
+                p
+                    strong Pflegeheim
+                p   #{pflegekraft.heimname}
+
+
+            .detail-button-row
+                if user.role === 'verwaltung'
+                    button.btn(onclick=`window.location.href='/pflegekraft/update/${ pflegekraft.pkid }'`) Bearbeiten
+                    button.btn(onclick=`window.location.href='/pflegekraft/delete/${ pflegekraft.pkid }'`) Löschen
+                    button.btn(onclick=`window.location.href='/pflegekraft'`) Zurück
+        else
+            p Keine Pflegekraft gefunden.

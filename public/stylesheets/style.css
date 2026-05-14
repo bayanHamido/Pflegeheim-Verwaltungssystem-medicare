@@ -1,0 +1,408 @@
+/* Reset-Styles für alle Elemente */
+* {
+    margin: 0; /* Entfernt den Standardabstand */
+    padding: 0; /* Entfernt die Standard-Padding */
+    box-sizing: border-box; /* Padding & Border in der Gesamtgröße des Elements berücksichtigen */
+}
+
+/* Body Formatierungen*/
+.login-body {
+    font-family: Arial, sans-serif;
+    display: flex; /* Zentrierung */
+    justify-content: center; /* Horizontale Zentrierung */
+    align-items: center; /* Vertikale Zentrierung */
+    height: 100vh; /* Höhe des Viewports */
+    background-color: #f4f4f4; /* hellgraue Hintergrundfarbe */
+}
+
+/* Login-Formular Container */
+.login-container {
+    background-color: white;
+    padding: 50px; /* Innenabstand */
+    border-radius: 8px; /* Abgerundete Ecken */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Leichter Schatten */
+    width: 90%; /* Breite relativ zum Container */
+    max-width: 400px;
+    text-align: center; /* Text (Login) im Container zentrieren */
+}
+
+/* Überschrift im Formular */
+h2 {
+    margin-bottom: 20px; /* Unterer Überschriftabstand */
+    font-size: 30px;
+}
+
+/* Zusätzliche Stilsetzung */
+.h2-detail {
+    text-align: center; /* Zentriert den Text */
+    font-size: 30px;
+    color: #000000; /* Schwarze Schriftfarbe */
+}
+
+/* Eingabegruppe für jedes Formularfeld */
+.input-group {
+    margin-bottom: 18px; /* Eingabefeldern-Abstand */
+    text-align: left; /* Text links */
+}
+
+/* Eingabefelder-Label */
+.input-group label {
+    display: block; /* Label als Blockelement */
+    font-size: 16px;
+    margin-bottom: 5px; /* Unterer Label-Abstand */
+}
+
+/* Die Eingabefelder und Dropdown-Menü für Rollenauswahl */
+.input-group input,
+.input-group select{
+    width: 100%; /* Maximale Breite */
+    padding: 8px; /* Innenabstand */
+    font-size: 14px;
+    border: 1px solid #ccc; /* Graue Randfarbe */
+    border-radius: 4px; /* Abgerundete Ecken */
+}
+
+/* Der Submit-Button */
+.login-btn {
+    width: 100%; /* 100% der Containerbreite */
+    padding: 10px; /* Innenabstand */
+    border: none; /* Keine Umrandung */
+    border-radius: 4px; /* Abgerundete Ecken */
+    font-size: 16px;
+}
+
+/* Fehlernachricht */
+.error {
+    color: red;
+    font-size: 14px;
+}
+
+/* Positionierung des MediCare Labels */
+.medicare-label {
+    position: fixed; /* Fixierte Position */
+    top: 20px; /* Oberen Randabstand */
+    left: 50%; /* Position = mittig */
+    transform: translateX(-50%); /* Verschiebung um die Hälfte der Breite */
+    font-size: 60px;
+    color: #B081E3;
+    font-weight: bold; /* Fettdruck */
+}
+
+/* Allgemeiner Alert-Stil */
+.alert {
+    position: relative; /* Relative Positionierung */
+    padding: 0.5rem 1rem; /* Innenabstand */
+    margin: 0.5rem auto; /* Automatischer Abstand oben und unten */
+    border-radius: 6px; /* Abgerundete Ecken */
+    max-width: 400px; /* Maximale Breite */
+    font-size: 0.95rem;
+    display: flex; /* Flexbox für die Anordnung der Elemente */
+    justify-content: space-between; /* Elementenabstand */
+    align-items: center; /* Vertikale Ausrichtung */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1); /* Schlagschatten */
+    transition: opacity 0.3s ease; /* Übergang für die Opazität */
+}
+
+/* Erfolgsmeldung */
+.alert-success {
+    background-color: #d4edda; /* Grüne Hintergrundfarbe */
+    color: #155724; /* Grüne Schriftfarbe */
+    border-left: 4px solid #28a745; /* Grüner Rand auf der linken Seite */
+}
+
+/* Fehlermeldung */
+.alert-error {
+    background-color: #f8d7da; /* Rote Hintergrundfarbe */
+    color: #721c24; /* Rote Schriftfarbe */
+    border-left: 4px solid #dc3545; /* Roter Rand auf der linken Seite */
+}
+
+/* Nachricht in Alert-Block */
+.message{
+    margin: 0 auto; /* Automatischer Abstand links und rechts */
+    width: 100%; /* 100% Breite */
+    text-align: center; /* Textzentrierung */
+}
+
+/* Navigationsleiste */
+.navbar {
+    background-color: #B081E3; /* Lila Hintergrundfarbe */
+    overflow: hidden; /* Verhindert, dass die Navigation überläuft */
+    display: flex; /* Flexbox für Anordnung */
+    justify-content: center; /* Zentriert die Links */
+    padding: 0; /* Kein zusätzlicher Innenabstand */
+}
+
+/* Links in der Navbar */
+.navbar a {
+    color: white;
+    text-decoration: none; /* Keine Unterstreichung */
+    padding: 14px 60px; /* Innenabstand der Links */
+    text-align: center; /* Textzentrierung */
+    font-size: 18px;
+    display: block; /* Block-Layout für die Links */
+}
+
+/* Layout-Body */
+.layout-body {
+    font-family: Arial, sans-serif; /* Schriftart */
+    margin: 0; /* Entfernt den Standardabstand */
+    padding: 0; /* Entfernt den Standard-Padding */
+    background-color: #f4f4f4; /* Grauer Hintergrund */
+}
+
+/* Allgemeiner Button-Stil */
+.btn {
+    border: none; /* Keine Umrandung */
+    padding: 6px 10px; /* Innenabstand */
+    border-radius: 4px; /* Abgerundete Ecken */
+}
+
+/* Stil für aktive Buttons */
+button.btn.active {
+    background-color: #936BBD; /* Dunklerer Lila-Ton */
+    font-weight: bold; /* Fettdruck */
+}
+
+/* Vollständiger Button */
+.btn-full {
+    display: block; /* Block-Element */
+    width: 100%; /* 100% Breite */
+    padding: 10px; /* Innenabstand */
+    border: none; /* Keine Umrandung */
+    border-radius: 4px; /* Abgerundete Ecken */
+    font-size: 16px; /* Schriftgröße */
+    margin-top: 10px; /* Abstand oben */
+}
+
+/* Grid-Styling für volle Breite */
+.grid-full {
+    grid-column: 1 / -1; /* Volle Breite über alle Spalten */
+    width: 100%; /* 100% Breite */
+}
+
+/* Button für das Hinzufügen von Elementen */
+.add-btn {
+    padding: 10px 20px; /* Innenabstand */
+    border: none; /* Keine Umrandung */
+    border-radius: 4px; /* Abgerundete Ecken */
+    margin-bottom: 20px; /* Abstand nach unten */
+}
+
+/* Detail-Button */
+.detail-btn  {
+    width: 100%;
+    padding: 10px; /* Innenabstand */
+    border: none; /* Keine Umrandung */
+    border-radius: 4px; /* Abgerundete Ecken */
+    font-size: 16px; /* Schriftgröße */
+    margin-top: 10px; /* Abstand oben */
+}
+
+/* Hauptinhalt der Seite */
+.main-content {
+    padding: 20px; /* Innenabstand */
+    text-align: center; /* Textzentrierung */
+}
+
+/* Erstellungsbereich */
+.create-content {
+    padding: 40px 20px; /* Innenabstand */
+    display: flex; /* Flexbox für die Anordnung */
+    justify-content: center; /* Zentriert den Inhalt */
+}
+
+/* Tab-Inhalte */
+.tab-content {
+    display: block; /* Block-Layout */
+}
+
+/* Detail-Inhalt */
+.details-content {
+    background-color: white; /* Weiße Hintergrundfarbe */
+    padding: 20px; /* Innenabstand */
+    border-radius: 8px; /* Abgerundete Ecken */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Schlagschatten */
+    max-width: 600px; /* Maximale Breite */
+    margin: 50px auto; /* Zentriert den Inhalt */
+}
+
+/* Formularinhalt */
+.form-content {
+    background-color: white; /* Weiße Hintergrundfarbe */
+    padding: 30px; /* Innenabstand */
+    border-radius: 5px; /* Abgerundete Ecken */
+    width: 400px; /* Breite des Formulars */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Schlagschatten */
+}
+
+/* Formularüberschrift */
+.form-content h2 {
+    text-align: center; /* Zentriert die Überschrift */
+    margin-bottom: 20px; /* Abstand unter der Überschrift */
+    color: #333; /* Dunkle Schriftfarbe */
+}
+
+/* Erstellen-Button */
+.button-group {
+    display: flex; /* Flexbox für die Buttons */
+    justify-content: space-between; /* Abstand zwischen den Buttons */
+    margin-top: 30px; /* Abstand oben */
+}
+
+/* Detailinformationen */
+.detail-info {
+    display: grid; /* Grid-Layout */
+    grid-template-columns: 1fr 2fr; /* Zwei Spalten */
+    gap: 20px; /* Abstand zwischen den Spalten */
+    margin-top: 30px; /* Abstand oben */
+}
+
+.detail-info p {
+    font-size: 18px;
+    margin-top: 1px; /* Minimale Oberkante */
+}
+
+/* Button-Reihe im Detailbereich */
+.detail-button-row {
+    display: flex; /* Flexbox für die Buttons */
+    flex-direction: column; /* Stapelweise Anordnung */
+    gap: 5px; /* Abstand zwischen den Buttons */
+    width: 100%;
+    margin-top: 20px; /* Abstand oben */
+}
+
+/* Tabellen-Layout */
+.liste {
+    width: 90%;
+    margin: 0 auto; /* Zentriert die Tabelle */
+    border-collapse: collapse; /* Keine Abstände zwischen den Tabellenzellen */
+    background-color: #fff; /* Weiße Hintergrundfarbe */
+    box-shadow: 0 0 10px rgba(0,0,0,0.1); /* Schlagschatten */
+}
+
+/* Tabellenkopf */
+.liste th,
+.liste td {
+    border: 1px solid #ccc; /* Grauer Rand */
+    padding: 12px; /* Innenabstand */
+    text-align: left; /* Text links ausrichten */
+}
+
+/* Tabellenkopf Hintergrundfarbe */
+.liste th {
+    background-color: #B081E3; /* Lila Hintergrundfarbe */
+    color: white; /* Weiße Schriftfarbe */
+}
+
+/* Zeilenwechsel Hintergrundfarbe */
+.liste tr:nth-child(even) {
+    background-color: #f2f2f2; /* Helle Hintergrundfarbe für gerade Zeilen */
+}
+
+/* Button in der Tabelle */
+.liste td .btn {
+    width: 100%; /* 100% der Zellenbreite */
+    height: 100%; /* 100% der Zellenhöhe */
+    display: block; /* Blockelement */
+    box-sizing: border-box; /* Berücksichtigt Padding und Border */
+}
+
+/* Pagination-Stil */
+.pagination {
+    margin-top: 20px; /* Abstand oben */
+}
+
+/* Pagination-Button */
+.pagination button {
+    padding: 10px; /* Innenabstand */
+    margin: 0 5px; /* Abstand zwischen den Buttons */
+    border: none; /* Keine Umrandung */
+    border-radius: 5px; /* Abgerundete Ecken */
+}
+
+
+/* gemeinsamer Buttons Style */
+.login-btn,
+.btn,
+.btn-full,
+.add-btn,
+.detail-btn,
+.pagination button {
+    background-color: #B081E3; /* Lila Hintergrundfarbe */
+    color: white;
+    cursor: pointer; /* Hand-Mauszeiger */
+}
+
+/* Hover-Effekt für alle Buttons und Links */
+.login-btn:hover,
+.btn:hover,
+.btn-full:hover,
+.add-btn:hover,
+.detail-btn:hover,
+.navbar a:hover,
+.pagination button:hover {
+    background-color: #936BBD; /* Dunklerer Lila-Ton beim Hover */
+}
+
+/* Formular für die Erstellung */
+.form-post {
+    text-align: center; /* Zentrierter Text */
+}
+
+/* Label im Formular */
+.form-post label {
+    display: block; /* Blockelement */
+    margin-bottom: 5px; /* Abstand unten */
+    font-weight: bold; /* Fettdruck */
+    text-align: left; /* Linksbündig */
+}
+
+/* Eingabefelder im Formular */
+.form-post input[type="text"],
+.form-post input[type="date"],
+.form-post input[type="password"],
+.form-post select {
+    width: 100%;
+    padding: 10px; /* Innenabstand */
+    margin-bottom: 15px; /* Abstand nach unten */
+    border: 1px solid #ccc; /* Grauer Rand */
+    border-radius: 4px; /* Abgerundete Ecken */
+    box-sizing: border-box; /* Berücksichtigt Padding und Border */
+}
+
+/* Reihen im Formular */
+.form-row {
+    display: flex; /* Reihen Flexbox */
+    align-items: center; /* Vertikale Ausrichtung */
+    margin-bottom: 15px; /* Abstand nach unten */
+}
+
+/* Label in einer Reihe */
+.form-row label {
+    flex: 0 0 160px; /* Feste Label-Breite */
+    font-weight: bold; /* Fettdruck */
+}
+
+/* Eingabefeld in einer Reihe */
+.form-row input {
+    flex: 1; /* Nimmt den restlichen Platz ein */
+    padding: 8px;
+    font-size: 16px;
+    border: 1px solid #ccc; /* Grauer Rand */
+    border-radius: 4px; /* Abgerundete Ecken */
+}
+
+/* Grid-Layout für Detaillisten */
+.details-list{
+    display: grid;
+    grid-template-columns: auto 1fr; /* Zwei Spalten */
+    column-gap: 10px; /* Spalten-Abstand */
+    row-gap: 10px; /* Zeilen-Abstand */
+    max-width: 400px;
+}
+
+/* Abstand oben */
+.margintop{
+    margin-top: 30px
+}

@@ -1,0 +1,43 @@
+extends layout
+
+block content
+
+    .main-content
+        .tab-content
+            h2.h2-header Pflegeheimübersicht
+
+            if user.role === 'verwaltung'
+                button.add-btn(onclick = 'window.location.href=`/pflegeheim/create`') Pflegeheim Erstellen
+
+            if pflegeheime && pflegeheime.length
+                table.liste
+                    thead
+                        tr
+                            th Name
+                            th Ort
+                            th
+                    tbody
+                        each pflegeheim in pflegeheime
+                            tr
+                                td #{pflegeheim.name}
+                                td #{pflegeheim.ort}
+                                td
+                                    button.btn(onclick = `window.location.href='/pflegeheim/detail/${pflegeheim.phid}'`) Details
+
+                //- Pagination
+                - const pagesPerGroup = 5;
+                - const currentGroup = Math.floor((currentPage - 1) / pagesPerGroup);
+                - const startPage = currentGroup * pagesPerGroup + 1;
+                - const endPage = Math.min(startPage + pagesPerGroup - 1, numPages);
+                    .pagination
+                        if currentGroup > 0
+                            button.btn(onclick =`window.location.href='?page=${startPage - 1}'`) Zurück
+
+                        each i in Array(endPage - startPage + 1).fill().map((_, idx) => startPage + idx)
+                            button.btn(onclick=`window.location.href='?page=${i}'` class= i === currentPage? 'active' :'') #{i}
+
+                        if endPage < numPages
+                            button.btn(onclick=`window.location.href='?page=${endPage+1}'`) Weiter
+
+            else
+                p Keine Pflegeheim gefunden.

@@ -1,0 +1,66 @@
+extends layout
+
+block content
+
+    .details-content
+        h2.h2-detail Patienteninformationen
+
+        if patient
+
+            .detail-info
+                p
+                    strong Patienten-ID
+                p   #{patient.pid}
+                p
+                    strong Vorname:
+                p   #{patient.vorname}
+                p
+                    strong Name:
+                p   #{patient.name}
+                p
+                    strong Geburtsdatum
+                p   #{patient.geburtsdatum}
+                p
+                    strong Pflegeheim
+                p   #{patient.heimname}
+                p
+                    strong Raumnummer
+                p   #{patient.raumnummer}
+
+                if userRole !== 'pflegekraft'
+                    p
+                        strong Blutdruck:
+                    p   #{patient.b_systolisch}/#{patient.b_diastolisch}
+                        span  mmHg
+                    p
+                        strong Puls:
+                    p   #{patient.puls}
+                        span  bpm
+                    p
+                        strong Temperatur:
+                    p   #{patient.temperatur}
+                        span  °C
+
+            if user.role === 'pflegekraft'
+                form.margintop(method="POST", action=`/patient/update-gp/${ patient.pid }`)
+                    .form-row
+                        label(for="Blutdruck") Blutdruck (mmHg):
+                        input(type="text", name="blutdruck", value=`${ patient.b_systolisch }/${ patient.b_diastolisch }`)
+                    .form-row
+                        label(for="") Puls (bpm):
+                        td: input(type="number", name="puls", required, value=patient.puls)
+                    .form-row
+                        label(for="") Temperatur (°C):
+                        input(type="number", step="0.1", name="temperatur", required, value=patient.temperatur)
+                    .detail-button-row
+                        button.btn(type="submit") Gesundheitswerte speichern
+                        button.btn(type="button" onclick=`window.location.href='/patient'`) Zurück
+
+
+            if user.role === 'verwaltung'
+                .detail-button-row
+                    button.btn(type="button" onclick=`window.location.href='/patient/update/${ patient.pid }'`) Bearbeiten
+                    button.btn(type="button" onclick=`window.location.href='/patient/delete/${ patient.pid }'`) Löschen
+                    button.btn(type="button" onclick=`window.location.href='/patient'`) Zurück
+        else
+            p Kein Patient gefunden.

@@ -1,0 +1,17 @@
+extends layout
+
+block content
+    .create-content
+        .form-content
+            h2 Pflegeheim erstellen/bearbeiten
+
+            form.form-post(action=formAction, method="POST")
+                label(for="name") Name:
+                input(type="text", name="name", id="name", required value=( undefined === pflegeheim ? '' : pflegeheim.name ))
+
+                label(for="ort") Ort:
+                input(type="text", name="ort", id="ort", required value=( undefined === pflegeheim ? '' : pflegeheim.ort ))
+
+                .button-group
+                    button.btn(type="submit") Speichern
+                    button.btn(onclick=`window.location.href='/pflegeheim'`) Zurück

@@ -1,0 +1,49 @@
+doctype html
+html(lang='de')
+    head
+        title Medicare - Login
+        meta(charset='utf-8')
+        meta(name='viewport', content='width=device-width, initial-scale=1')
+        link(rel='stylesheet', href='/stylesheets/style.css')
+
+    body.login-body
+        .medicare-label MediCare
+
+        .login-container
+            h2 Login
+
+            form.login-form(method="POST", action = "/login/verwaltung")
+                .input-group
+                    label(for="role") Rolle auswählen
+                    select#role(name="role" required onchange="updateFormAction()")
+                        option(value="verwaltung" selected) Verwaltung
+                        option(value="angehoerige") Angehörige
+                        option(value="pflegekraft") Pflegekraft
+
+                .input-group
+                    label(for="name") Benutzername
+                    input#email(type="name" name="name" placeholder="Name#ID" required)
+
+                .input-group
+                    label(for="password") Password
+                    input#password(type="password" name="password")
+
+                button.login-btn(type="submit") Einloggen
+
+            if messages && messages.success
+                each msg in messages.success
+                    .alert.alert-success
+                        span.message= msg
+
+            if messages && messages.error
+                each msg in messages.error
+                    .alert.alert-error
+                        span.message= msg
+
+            script.
+                function updateFormAction()
+                {
+                    const form = document.querySelector(".login-form");
+                    const role = document.getElementById("role").value;
+                    form.action = `/login/${ role }`;
+                }

@@ -1,0 +1,47 @@
+extends layout
+
+block content
+
+    .main-content
+        .tab-content
+            h2.h2-header Patientenübersicht
+
+            if user.role === 'verwaltung'
+                button.add-btn(onclick = 'window.location.href=`/patient/create`') Patient Erstellen
+
+            if patients && patients.length
+                table.liste
+                    thead
+                        tr
+                            th Vorname
+                            th Nachname
+                            th Geburtsdatum
+                            th Raumnummer
+                            th
+                    tbody
+                        each patient in patients
+                            tr
+                                td #{patient.vorname}
+                                td #{patient.name}
+                                td #{patient.geburtsdatum}
+                                td #{patient.raumnummer}
+                                td
+                                    button.btn(onclick = `window.location.href='/patient/detail/${patient.pid}'`) Details
+
+                //- Pagination
+                - const pagesPerGroup = 5;
+                - const currentGroup = Math.floor((currentPage - 1) / pagesPerGroup);
+                - const startPage = currentGroup * pagesPerGroup + 1;
+                - const endPage = Math.min(startPage + pagesPerGroup - 1, numPages);
+                    .pagination
+                        if currentGroup > 0
+                            button.btn(onclick =`window.location.href='?page=${startPage - 1}'`) Zurück
+
+                        each i in Array(endPage - startPage + 1).fill().map((_, idx) => startPage + idx)
+                            button.btn(onclick=`window.location.href='?page=${i}'` class= i === currentPage? 'active' :'') #{i}
+
+                        if endPage < numPages
+                            button.btn(onclick=`window.location.href='?page=${endPage+1}'`) Weiter
+
+            else
+                p Keine Patienten gefunden.

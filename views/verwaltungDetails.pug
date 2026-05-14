@@ -1,0 +1,30 @@
+extends layout
+
+block content
+
+    .details-content
+        h2.h2-detail Verwaltunginformationen
+
+        if verwaltung
+
+            .detail-info
+                p
+                    strong Verwaltung-ID
+                p   #{verwaltung.vid}
+                p
+                    strong Vorname:
+                p   #{verwaltung.vorname}
+                p
+                    strong Name:
+                p   #{verwaltung.name}
+                p
+                    strong Geburtsdatum
+                p   #{verwaltung.geburtsdatum}
+
+            .detail-button-row
+                if userRole === 'verwaltung'
+                    button.btn(onclick=`window.location.href='/verwaltung/update/${ verwaltung.vid }'`) Bearbeiten
+                    button.btn(onclick=`window.location.href='/verwaltung/delete/${ verwaltung.vid }'`) Löschen
+                    button.btn(onclick=`window.location.href='/verwaltung'`) Zurück
+        else
+            p Keine Verwaltung gefunden.
